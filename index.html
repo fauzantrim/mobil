@@ -1,0 +1,45 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const carCards = document.querySelectorAll('.car-card');
+    const carGallery = document.querySelector('.car-gallery');
+    const carDetails = document.querySelector('.car-details');
+    const backButton = document.getElementById('back-button');
+
+    const carData = {
+        ferrari: {
+            name: 'Ferrari F40',
+            description: 'Ferrari F40 adalah salah satu supercar paling ikonik yang pernah dibuat, terkenal karena kecepatan dan desainnya yang agresif.',
+            image: 'https://via.placeholder.com/600x400.png?text=Ferrari+F40+Detail'
+        },
+        porsche: {
+            name: 'Porsche 911 GT3',
+            description: 'Porsche 911 GT3 adalah mobil balap yang legal di jalan raya, dirancang untuk performa maksimal di trek balap.',
+            image: 'https://via.placeholder.com/600x400.png?text=Porsche+911+GT3+Detail'
+        },
+        lamborghini: {
+            name: 'Lamborghini Huracán',
+            description: 'Lamborghini Huracán adalah mobil super yang menggabungkan desain futuristik dengan mesin bertenaga besar, sempurna untuk kecepatan tinggi.',
+            image: 'https://via.placeholder.com/600x400.png?text=Lamborghini+Huracan+Detail'
+        }
+    };
+
+    carCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const carType = card.dataset.car;
+            const data = carData[carType];
+
+            if (data) {
+                document.getElementById('car-image').src = data.image;
+                document.getElementById('car-name').textContent = data.name;
+                document.getElementById('car-description').textContent = data.description;
+                
+                carGallery.classList.add('hidden');
+                carDetails.classList.remove('hidden');
+            }
+        });
+    });
+
+    backButton.addEventListener('click', () => {
+        carGallery.classList.remove('hidden');
+        carDetails.classList.add('hidden');
+    });
+});
